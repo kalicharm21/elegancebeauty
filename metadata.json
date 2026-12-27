@@ -1,0 +1,6 @@
+{
+  "name": "The Elegance Makeover",
+  "description": "A premier unisex beauty salon website featuring bridal artistry, restorative hair and skin rituals, a 5-step appointment booking flow, and a protected studio administration dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

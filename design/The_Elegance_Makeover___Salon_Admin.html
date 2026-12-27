@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Administration — The Elegance Makeover</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="288b7c8c2e3b8de5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F5F0',
+        'champagne-beige': '#E8DCCB',
+        'muted-gold': '#B79A70',
+        'accent-deep': '#725A36',
+        'deep-espresso': '#29231F',
+        'soft-cream': '#FCFAF7',
+        'primary': '#29231F',
+        'on-primary': '#FCFAF7',
+        'secondary': '#E8DCCB',
+        'on-secondary': '#29231F',
+        'surface': '#FCFAF7',
+        'on-surface': '#29231F',
+        'surface-warm': '#F8F5F0',
+        'on-surface-warm': '#29231F',
+        'surface-container': '#E8DCCB',
+        'on-surface-container': '#29231F',
+        'espresso-muted': '#4D4541',
+        'espresso-subtle': '#655D58',
+        'outline': '#9E8E7B',
+        'outline-variant': '#D5C4AE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'image-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Lato:wght@300;400;500;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    :focus-visible {
+      outline: 2px solid #29231F;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-champagne-beige selection:text-deep-espresso">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Admin Header -->
+    <header class="bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 h-20 flex items-center justify-between gap-4">
+        <div class="flex flex-col leading-none">
+          <span class="font-headline text-title-lg tracking-widest uppercase text-on-surface" data-design-text-token="title-lg">THE ELEGANCE MAKEOVER</span>
+          <span class="font-label text-label-sm tracking-widest uppercase text-accent-deep mt-1" data-design-text-token="label-sm">Protected Studio Administration</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="../elegance-home/TheEleganceMakeover.html" class="inline-flex items-center gap-1.5 font-label text-label-md uppercase tracking-widest text-on-surface hover:text-accent-deep transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span class="hidden sm:inline">View Website</span>
+          </a>
+          <button id="btn-signout" hidden type="button" class="px-4 py-2 border border-outline-variant rounded-sm font-label text-label-sm uppercase tracking-widest text-on-surface hover:bg-secondary transition-colors">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Protected Login Gate -->
+    <main id="auth-gate" class="flex-1 flex items-center justify-center px-5 py-16 bg-surface-warm">
+      <div class="w-full max-w-md bg-surface border border-outline-variant p-8 md:p-10 flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase tracking-widest text-accent-deep">Staff Access Only</span>
+          <h1 class="font-display text-display-md-mobile text-on-surface">Studio Desk Sign In</h1>
+          <p class="font-body text-body-sm text-espresso-muted">
+            Enter your studio passcode to manage appointment requests, salon availability, and services.
+          </p>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md uppercase text-on-surface">Studio Passcode</span>
+            <input id="admin-pin" type="password" required placeholder="Enter passcode (e.g. ELEGANCE2026)" class="w-full px-4 py-3 bg-surface-warm border border-outline-variant rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <p id="login-error" hidden class="font-body text-body-sm text-error">Incorrect passcode. Try ELEGANCE2026.</p>
+          <button type="submit" class="w-full py-3.5 bg-primary text-on-primary rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-espresso-muted transition-colors">
+            Access Dashboard
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+          <span class="font-mono text-mono-sm text-espresso-subtle">Demo Pin: ELEGANCE2026</span>
+          <button type="button" id="btn-demo-login" class="font-label text-label-sm uppercase text-accent-deep border-b border-muted-gold hover:text-on-surface">
+            Quick Fill &amp; Enter
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Authenticated Studio Dashboard -->
+    <main id="admin-dashboard" hidden class="flex-1 py-10 md:py-12">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 flex flex-col gap-8">
+
+        <!-- Dashboard Header & Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-outline-variant">
+          <div>
+            <span class="font-label text-label-md uppercase tracking-widest text-accent-deep">Front Desk Operations</span>
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface mt-1">Salon Management</h1>
+          </div>
+
+          <nav aria-label="Dashboard sections" class="flex flex-wrap gap-2">
+            <button type="button" data-tab="appointments" class="tab-btn px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-md uppercase tracking-widest">
+              Appointments
+            </button>
+            <button type="button" data-tab="calendar" class="tab-btn px-5 py-2.5 border border-outline-variant bg-surface text-on-surface rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-secondary">
+              Calendar &amp; Slots
+            </button>
+            <button type="button" data-tab="services" class="tab-btn px-5 py-2.5 border border-outline-variant bg-surface text-on-surface rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-secondary">
+              Services
+            </button>
+          </nav>
+        </div>
+
+        <!-- TAB 1: APPOINTMENTS -->
+        <section id="tab-appointments" class="tab-panel flex flex-col gap-6">
+          <!-- Status Filter & Search -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-warm border border-outline-variant p-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-filter="All" class="filter-btn px-4 py-2 bg-primary text-on-primary rounded-sm font-label text-label-sm uppercase tracking-wider">All</button>
+              <button type="button" data-filter="Pending" class="filter-btn px-4 py-2 bg-surface border border-outline-variant text-on-surface rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-secondary">Pending</button>
+              <button type="button" data-filter="Confirmed" class="filter-btn px-4 py-2 bg-surface border border-outline-variant text-on-surface rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-secondary">Confirmed</button>
+              <button type="button" data-filter="Completed" class="filter-btn px-4 py-2 bg-surface border border-outline-variant text-on-surface rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-secondary">Completed</button>
+              <button type="button" data-filter="Cancelled" class="filter-btn px-4 py-2 bg-surface border border-outline-variant text-on-surface rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-secondary">Cancelled</button>
+            </div>
+            <div class="relative w-full md:w-72">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-espresso-subtle text-title-md" aria-hidden="true">search</span>
+              <input id="search-appointments" type="search" placeholder="Search name or ELG ref..." class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-sm font-body text-body-sm text-on-surface focus:border-primary">
+            </div>
+          </div>
+
+          <!-- Appointments List -->
+          <div id="appointments-list" class="grid grid-cols-1 gap-4">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- TAB 2: CALENDAR & SLOTS -->
+        <section id="tab-calendar" hidden class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Opening Hours & Blocked Dates -->
+          <div class="lg:col-span-6 bg-surface-warm border border-outline-variant p-6 md:p-8 flex flex-col gap-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Opening Hours &amp; Salon Holidays</h2>
+              <p class="font-body text-body-sm text-espresso-muted mt-1">Blocked dates are immediately disabled on the public Appointment Booking calendar.</p>
+            </div>
+
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md uppercase text-on-surface">Studio Opening Hours</span>
+              <div class="flex gap-2">
+                <input id="input-opening-hours" type="text" class="flex-1 px-4 py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface">
+                <button type="button" id="btn-save-hours" class="px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-sm uppercase tracking-widest hover:bg-espresso-muted">Save</button>
+              </div>
+            </label>
+
+            <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+              <span class="font-label text-label-md uppercase text-on-surface">Block Unavailable Date</span>
+              <div class="flex gap-2">
+                <input id="input-block-date" type="date" class="flex-1 px-4 py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface">
+                <button type="button" id="btn-block-date" class="px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-sm uppercase tracking-widest hover:bg-espresso-muted">Block Date</button>
+              </div>
+              <div id="blocked-dates-list" class="flex flex-wrap gap-2 pt-2"></div>
+            </div>
+          </div>
+
+          <!-- Configure Time Slots -->
+          <div class="lg:col-span-6 bg-surface-warm border border-outline-variant p-6 md:p-8 flex flex-col gap-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Available Appointment Slots</h2>
+              <p class="font-body text-body-sm text-espresso-muted mt-1">Add or remove daily time slots shown to clients during booking.</p>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="input-new-slot" type="text" placeholder="e.g. 06:30 PM" class="flex-1 px-4 py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface">
+              <button type="button" id="btn-add-slot" class="px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-sm uppercase tracking-widest hover:bg-espresso-muted">Add Slot</button>
+            </div>
+
+            <div id="admin-slots-list" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SERVICES -->
+        <section id="tab-services" hidden class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-surface-warm border border-outline-variant p-6 md:p-8 flex flex-col gap-5">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Add New Service</h2>
+              <p class="font-body text-body-sm text-espresso-muted mt-1">Services marked active appear in Step 1 of the booking flow.</p>
+            </div>
+            <form id="add-service-form" class="flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface">Service Name</span>
+                <input id="svc-name" type="text" required placeholder="e.g. Keratin Ritual" class="px-4 py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm uppercase text-on-surface">Short Description</span>
+                <textarea id="svc-desc" rows="2" required placeholder="Brief editorial description" class="px-4 py-2.5 bg-surface border border-outline-variant rounded-sm font-body text-body-md"></textarea>
+              </label>
+              <button type="submit" class="py-3 bg-primary text-on-primary rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-espresso-muted">
+                Add to Catalog
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-on-surface">Active Service Catalog</h2>
+            <div id="admin-services-list" class="grid grid-cols-1 gap-3"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        APPOINTMENTS: 'elegance_appointments_v1',
+        SETTINGS: 'elegance_studio_settings_v1',
+        SERVICES: 'elegance_studio_services_v1',
+        AUTH: 'elegance_admin_authed_v1'
+      };
+
+      const defaultAppointments = [
+        {
+          ref: 'ELG-482910',
+          service: 'Bridal Makeup',
+          date: new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10),
+          time: '11:30 AM',
+          name: 'Client Inquiry (Sample)',
+          phone: '+91 98XXX XXXXX',
+          notes: 'Bridal consultation & trial look discussion',
+          status: 'Pending'
+        },
+        {
+          ref: 'ELG-319044',
+          service: 'Hair Treatments',
+          date: new Date(Date.now() + 86400000 * 5).toISOString().slice(0, 10),
+          time: '02:30 PM',
+          name: 'Studio Guest (Sample)',
+          phone: '+91 97XXX XXXXX',
+          notes: 'Restorative hair spa consultation',
+          status: 'Confirmed'
+        }
+      ];
+
+      const defaultServices = [
+        { id: 'haircut-styling', name: 'Haircut & Styling', icon: 'content_cut', desc: 'Precision cuts, blow-dries, and sculpted occasion styling.', active: true },
+        { id: 'hair-coloring', name: 'Hair Coloring', icon: 'palette', desc: 'Dimensional highlights, balayage, and rich root-to-tip colour.', active: true },
+        { id: 'hair-treatments', name: 'Hair Treatments', icon: 'spa', desc: 'Restorative keratin, smoothening, and deep scalp nourishment.', active: true },
+        { id: 'bridal-makeup', name: 'Bridal Makeup', icon: 'auto_awesome', desc: 'Luminous bridal artistry tailored to your ceremony lighting.', active: true },
+        { id: 'pre-bridal', name: 'Pre-Bridal Packages', icon: 'diamond', desc: 'Curated facials, body polishing, and hair rituals before your wedding.', active: true },
+        { id: 'facials-skincare', name: 'Facials & Skincare', icon: 'face_retouching_natural', desc: 'Calm, barrier-restoring facials for balanced radiance.', active: true },
+        { id: 'other-services', name: 'Other Services', icon: 'brush', desc: 'Unisex grooming, express touch-ups, or custom consultations.', active: true }
+      ];
+
+      const defaultSettings = {
+        openingHours: '10:30 AM – 8:00 PM (Mon – Sun)',
+        blockedDates: [],
+        slots: ['10:30 AM', '11:30 AM', '01:00 PM', '02:30 PM', '04:00 PM', '05:30 PM', '07:00 PM']
+      };
+
+      function loadAppointments() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.APPOINTMENTS));
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch {}
+        localStorage.setItem(STORAGE_KEYS.APPOINTMENTS, JSON.stringify(defaultAppointments));
+        return defaultAppointments;
+      }
+
+      function saveAppointments(list) {
+        localStorage.setItem(STORAGE_KEYS.APPOINTMENTS, JSON.stringify(list));
+      }
+
+      function loadSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS));
+          return saved ? { ...defaultSettings, ...saved } : defaultSettings;
+        } catch {
+          return defaultSettings;
+        }
+      }
+
+      function saveSettings(s) {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(s));
+      }
+
+      function loadServices() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES));
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch {}
+        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(defaultServices));
+        return defaultServices;
+      }
+
+      function saveServices(list) {
+        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(list));
+      }
+
+      // Auth handling
+      const authGate = document.getElementById('auth-gate');
+      const dashboard = document.getElementById('admin-dashboard');
+      const signOutBtn = document.getElementById('btn-signout');
+
+      function setAuthed(authed) {
+        if (authed) {
+          sessionStorage.setItem(STORAGE_KEYS.AUTH, '1');
+          authGate.hidden = true;
+          dashboard.hidden = false;
+          signOutBtn.hidden = false;
+          renderAll();
+        } else {
+          sessionStorage.removeItem(STORAGE_KEYS.AUTH);
+          authGate.hidden = false;
+          dashboard.hidden = true;
+          signOutBtn.hidden = true;
+        }
+      }
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pin = document.getElementById('admin-pin').value.trim();
+        if (pin === 'ELEGANCE2026') {
+          document.getElementById('login-error').hidden = true;
+          setAuthed(true);
+        } else {
+          document.getElementById('login-error').hidden = false;
+        }
+      });
+
+      document.getElementById('btn-demo-login').addEventListener('click', () => {
+        document.getElementById('admin-pin').value = 'ELEGANCE2026';
+        setAuthed(true);
+      });
+
+      signOutBtn.addEventListener('click', () => setAuthed(false));
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'tab-btn px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-md uppercase tracking-widest'
+              : 'tab-btn px-5 py-2.5 border border-outline-variant bg-surface text-on-surface rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-secondary';
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => {
+            p.hidden = p.id !== `tab-${target}`;
+          });
+        });
+      });
+
+      // Appointments rendering
+      let activeFilter = 'All';
+      let searchQuery = '';
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'filter-btn px-4 py-2 bg-primary text-on-primary rounded-sm font-label text-label-sm uppercase tracking-wider'
+              : 'filter-btn px-4 py-2 bg-surface border border-outline-variant text-on-surface rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-secondary';
+          });
+          renderAppointments();
+        });
+      });
+
+      document.getElementById('search-appointments').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderAppointments();
+      });
+
+      function renderAppointments() {
+        const list = loadAppointments();
+        const container = document.getElementById('appointments-list');
+        const filtered = list.filter((item) => {
+          const matchesFilter = activeFilter === 'All' || item.status === activeFilter;
+          const matchesQuery = !searchQuery || item.name.toLowerCase().includes(searchQuery) || item.ref.toLowerCase().includes(searchQuery) || item.service.toLowerCase().includes(searchQuery);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="bg-surface-warm border border-outline-variant p-8 text-center font-body text-body-md text-espresso-subtle">No appointments match the current filter.</div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        filtered.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'bg-surface border border-outline-variant p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6';
+          const statusStyle = item.status === 'Confirmed'
+            ? 'bg-secondary text-on-surface border-muted-gold'
+            : item.status === 'Cancelled'
+            ? 'bg-surface-container text-espresso-subtle border-outline-variant'
+            : item.status === 'Completed'
+            ? 'bg-primary text-on-primary border-primary'
+            : 'bg-surface-warm text-accent-deep border-muted-gold';
+
+          card.innerHTML = `
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-mono-sm text-espresso-subtle">${item.ref}</span>
+                <span class="px-2.5 py-0.5 border text-label-sm font-label uppercase ${statusStyle}">${item.status}</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface">${item.name} — ${item.service}</h3>
+              <p class="font-body text-body-sm text-espresso-muted">${item.date} at ${item.time} • ${item.phone}${item.notes ? ` • “${item.notes}”` : ''}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${item.status === 'Pending' ? `<button data-action="Confirmed" data-ref="${item.ref}" class="px-4 py-2 bg-primary text-on-primary rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-espresso-muted">Confirm</button>` : ''}
+              ${item.status === 'Confirmed' ? `<button data-action="Completed" data-ref="${item.ref}" class="px-4 py-2 bg-primary text-on-primary rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-espresso-muted">Mark Completed</button>` : ''}
+              ${item.status !== 'Cancelled' && item.status !== 'Completed' ? `<button data-action="Cancelled" data-ref="${item.ref}" class="px-4 py-2 border border-outline-variant bg-surface text-on-surface rounded-sm font-label text-label-sm uppercase tracking-wider hover:bg-secondary">Cancel</button>` : ''}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ref = btn.getAttribute('data-ref');
+            const nextStatus = btn.getAttribute('data-action');
+            const updated = loadAppointments().map((a) => a.ref === ref ? { ...a, status: nextStatus } : a);
+            saveAppointments(updated);
+            renderAppointments();
+          });
+        });
+      }
+
+      // Calendar & Slots
+      function renderCalendarSettings() {
+        const settings = loadSettings();
+        document.getElementById('input-opening-hours').value = settings.openingHours;
+
+        const blockedList = document.getElementById('blocked-dates-list');
+        blockedList.innerHTML = '';
+        settings.blockedDates.forEach((d) => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-2 px-3 py-1.5 bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface';
+          chip.innerHTML = `${d} <button type="button" aria-label="Unblock ${d}" class="text-espresso-subtle hover:text-error">&times;</button>`;
+          chip.querySelector('button').addEventListener('click', () => {
+            const s = loadSettings();
+            s.blockedDates = s.blockedDates.filter((x) => x !== d);
+            saveSettings(s);
+            renderCalendarSettings();
+          });
+          blockedList.appendChild(chip);
+        });
+
+        const slotsList = document.getElementById('admin-slots-list');
+        slotsList.innerHTML = '';
+        settings.slots.forEach((slot) => {
+          const item = document.createElement('div');
+          item.className = 'px-3 py-2.5 bg-surface border border-outline-variant flex items-center justify-between gap-2';
+          item.innerHTML = `<span class="font-body text-body-sm text-on-surface">${slot}</span><button type="button" aria-label="Remove ${slot}" class="text-espresso-subtle hover:text-error font-label text-label-sm">Remove</button>`;
+          item.querySelector('button').addEventListener('click', () => {
+            const s = loadSettings();
+            s.slots = s.slots.filter((x) => x !== slot);
+            saveSettings(s);
+            renderCalendarSettings();
+          });
+          slotsList.appendChild(item);
+        });
+      }
+
+      document.getElementById('btn-save-hours').addEventListener('click', () => {
+        const s = loadSettings();
+        s.openingHours = document.getElementById('input-opening-hours').value.trim();
+        saveSettings(s);
+      });
+
+      document.getElementById('btn-block-date').addEventListener('click', () => {
+        const d = document.getElementById('input-block-date').value;
+        if (!d) return;
+        const s = loadSettings();
+        if (!s.blockedDates.includes(d)) s.blockedDates.push(d);
+        saveSettings(s);
+        renderCalendarSettings();
+      });
+
+      document.getElementById('btn-add-slot').addEventListener('click', () => {
+        const slot = document.getElementById('input-new-slot').value.trim();
+        if (!slot) return;
+        const s = loadSettings();
+        if (!s.slots.includes(slot)) s.slots.push(slot);
+        saveSettings(s);
+        document.getElementById('input-new-slot').value = '';
+        renderCalendarSettings();
+      });
+
+      // Services
+      function renderServicesAdmin() {
+        const list = loadServices();
+        const container = document.getElementById('admin-services-list');
+        container.innerHTML = '';
+        list.forEach((svc) => {
+          const row = document.createElement('div');
+          row.className = 'bg-surface border border-outline-variant p-5 flex items-center justify-between gap-4';
+          row.innerHTML = `
+            <div>
+              <h3 class="font-headline text-title-lg text-on-surface">${svc.name}</h3>
+              <p class="font-body text-body-sm text-espresso-muted mt-0.5">${svc.desc}</p>
+            </div>
+            <button type="button" class="px-4 py-2 border border-outline-variant rounded-sm font-label text-label-sm uppercase ${svc.active !== false ? 'bg-surface-warm text-accent-deep' : 'bg-surface-container text-espresso-subtle'}">
+              ${svc.active !== false ? 'Active' : 'Inactive'}
+            </button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            const updated = loadServices().map((item) => item.id === svc.id ? { ...item, active: item.active === false } : item);
+            saveServices(updated);
+            renderServicesAdmin();
+          });
+          container.appendChild(row);
+        });
+      }
+
+      document.getElementById('add-service-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('svc-name').value.trim();
+        const desc = document.getElementById('svc-desc').value.trim();
+        if (!name || !desc) return;
+        const list = loadServices();
+        list.push({ id: `svc-${Date.now()}`, name, icon: 'spa', desc, active: true });
+        saveServices(list);
+        e.target.reset();
+        renderServicesAdmin();
+      });
+
+      function renderAll() {
+        renderAppointments();
+        renderCalendarSettings();
+        renderServicesAdmin();
+      }
+
+      if (sessionStorage.getItem(STORAGE_KEYS.AUTH) === '1') {
+        setAuthed(true);
+      }
+    })();
+  </script>
+
+
+</body></html>
